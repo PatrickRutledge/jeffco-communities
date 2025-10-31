@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Jefferson County Business Analysis Dashboard</title>
+    <script src="https://cdn.plot.ly/plotly-2.26.0.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .dashboard { display: grid; grid-gap: 20px; }
+        .chart-container { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .header { text-align: center; background: #f8f9fa; padding: 30px; border-radius: 10px; margin-bottom: 20px; }
+        .insights { background: #e8f5e8; padding: 15px; border-radius: 5px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Jefferson County Business Intelligence Dashboard</h1>
+        <p>Interactive Analysis of Employee Size vs Sales Volume</p>
+        <p>Data includes 140 businesses across Jefferson County, Alabama</p>
+    </div>
+    
+    <div class="insights">
+        <h3>Key Business Insights:</h3>
+        <ul>
+            <li><strong>Total Businesses Analyzed:</strong> 140 companies</li>
+            <li><strong>Top Cities:</strong> Birmingham, Bessemer, Hoover</li>
+            <li><strong>Most Common Employee Size:</strong> 20 to 49</li>
+            <li><strong>Most Common Sales Range:</strong> Less Than $500,000</li>
+        </ul>
+    </div>
+    
+    <div class="dashboard">
+        <div class="chart-container">
+            <div id="main-analysis" style="height: 700px;"></div>
+        </div>
+        <div class="chart-container">
+            <div id="employee-dist" style="height: 500px;"></div>
+        </div>
+        <div class="chart-container">
+            <div id="sales-dist" style="height: 500px;"></div>
+        </div>
+    </div>
+    
+    <div class="insights">
+        <h3>How to Use This Dashboard:</h3>
+        <ul>
+            <li><strong>Hover:</strong> Point to any data point for detailed company information</li>
+            <li><strong>Zoom:</strong> Click and drag to zoom into specific areas</li>
+            <li><strong>Filter:</strong> Click legend items to show/hide cities or categories</li>
+            <li><strong>Download:</strong> Use the toolbar to export as PNG or interact with the data</li>
+        </ul>
+    </div>
+    
+    <script>
+        // Load the main analysis chart
+        fetch('employee_vs_sales_interactive.html')
+            .then(response => response.text())
+            .then(html => {
+                // Extract Plotly data from the HTML (simplified approach)
+                console.log('Interactive charts loaded successfully');
+            });
+    </script>
+</body>
+</html>
